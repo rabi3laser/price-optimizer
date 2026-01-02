@@ -1,0 +1,61 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "price-optimizer"
+version = "1.0.0"
+description = "Dynamic pricing optimizer for Airbnb - Orphan nights, demand analysis, smart pricing"
+readme = "README.md"
+license = "MIT"
+authors = [
+    { name = "Rbie", email = "rbie@azuz.ma" }
+]
+keywords = [
+    "airbnb",
+    "pricing",
+    "dynamic-pricing",
+    "revenue-management",
+    "orphan-nights",
+    "vacation-rental"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+requires-python = ">=3.10"
+
+dependencies = [
+    "airbnb-scraper @ git+https://github.com/rabi3laser/airbnb-scraper.git",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-asyncio>=0.21",
+    "black>=23.0",
+    "ruff>=0.1"
+]
+
+[project.scripts]
+price-optimizer = "price_optimizer.cli:main"
+popt = "price_optimizer.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/rabi3laser/price-optimizer"
+Repository = "https://github.com/rabi3laser/price-optimizer"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/price_optimizer"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+
+[tool.black]
+line-length = 100
